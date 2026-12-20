@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f6fb">
+  <title>Sanika Sambhaji Aralgundkar | AI/ML &amp; Software Engineer</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f4f6fb; --card: #fff; --ink: #182235; --muted: #657187;
+      --line: #e3e8f1; --accent: #554bd0; --soft: #efedff;
+      --shadow: 0 22px 60px #26365b16;
+    }
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --page: #111722; --card: #1c2533; --ink: #edf2fb; --muted: #aab5c7;
+      --line: #303c50; --accent: #c0baff; --soft: #302d50;
+      --shadow: 0 22px 60px #0005;
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh; margin: 0; padding: 48px 20px; display: grid; place-items: center;
+      color: var(--ink); background: var(--page);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      transition: background .2s ease, color .2s ease;
+    }
+    .page { width: min(100%, 760px); }
+    .topbar { display: flex; justify-content: flex-end; margin-bottom: 14px; }
+    button { font: inherit; cursor: pointer; }
+    .theme-toggle {
+      display: inline-flex; align-items: center; gap: 9px; border: 1px solid var(--line);
+      border-radius: 999px; padding: 10px 15px; color: var(--ink); background: var(--card);
+      font-size: .86rem; font-weight: 650;
+    }
+    .theme-toggle:hover { border-color: var(--accent); }
+    .card {
+      overflow: hidden; border: 1px solid var(--line); border-radius: 24px;
+      background: var(--card); box-shadow: var(--shadow);
+    }
+    .intro {
+      padding: 42px 44px 38px;
+      background: linear-gradient(125deg, var(--soft), transparent 72%);
+    }
+    .identity { display: flex; align-items: center; gap: 22px; }
+    .avatar {
+      flex: 0 0 78px; width: 78px; height: 78px; display: grid; place-items: center;
+      border-radius: 23px; color: #fff; background: linear-gradient(140deg, #6b61db, #479bab);
+      font-size: 1.55rem; font-weight: 800; letter-spacing: -.04em;
+    }
+    .eyebrow { margin: 0 0 7px; color: var(--accent); font-size: .72rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+    h1 { margin: 0; font-size: clamp(1.8rem, 5vw, 2.65rem); line-height: 1.1; letter-spacing: -.045em; overflow-wrap: anywhere; }
+    .role { margin: 9px 0 0; color: var(--muted); font-size: 1.04rem; }
+    .summary { max-width: 620px; margin: 24px 0 0; color: var(--muted); line-height: 1.7; }
+    .resume-link { display: inline-block; margin-top: 18px; border-radius: 9px; padding: 10px 14px; color: #fff; background: #554bd0; font-size: .87rem; font-weight: 650; text-decoration: none; }
+    .resume-link:hover { text-decoration: underline; }
+    .skills { padding: 30px 44px 38px; }
+    h2 { margin: 0 0 16px; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; }
+    .skill-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .skill {
+      min-width: 0; padding: 17px 18px; border: 1px solid var(--line); border-radius: 14px;
+      background: var(--card);
+    }
+    .skill strong { display: block; font-size: .98rem; }
+    .skill span { display: block; margin-top: 5px; color: var(--muted); font-size: .8rem; line-height: 1.45; }
+    .other-skills { margin-top: 26px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; }
+    .badge { padding: 7px 11px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: .82rem; }
+    .details { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; margin-top: 29px; }
+    .entries { display: grid; gap: 9px; }
+    .entry { padding: 13px 15px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+    .entry strong { display: block; font-size: .9rem; line-height: 1.4; }
+    .entry span { display: block; margin-top: 4px; color: var(--muted); font-size: .81rem; line-height: 1.5; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    @media (max-width: 560px) {
+      body { padding: 22px 13px; }
+      .intro { padding: 29px 22px 26px; }
+      .identity { align-items: flex-start; gap: 15px; }
+      .avatar { flex-basis: 60px; width: 60px; height: 60px; border-radius: 18px; font-size: 1.2rem; }
+      .eyebrow { font-size: .64rem; }
+      .role { font-size: .92rem; }
+      .summary { margin-top: 20px; font-size: .93rem; }
+      .skills { padding: 24px 22px 28px; }
+      .skill-list { grid-template-columns: 1fr; gap: 9px; }
+      .skill { padding: 14px 15px; }
+      .details { grid-template-columns: 1fr; gap: 22px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="topbar">
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+        <span id="themeIcon" aria-hidden="true">☾</span><span id="themeLabel">Dark mode</span>
+      </button>
+    </div>
+    <article class="card" aria-labelledby="profileName">
+      <header class="intro">
+        <div class="identity">
+          <div class="avatar" aria-hidden="true">SA</div>
+          <div>
+            <p class="eyebrow">Computer Science Graduate · AI &amp; Machine Learning</p>
+            <h1 id="profileName">Sanika Sambhaji Aralgundkar</h1>
+            <p class="role">AI/ML &amp; Software Engineer</p>
+          </div>
+        </div>
+        <p class="summary">As a Computer Science graduate specializing in AI &amp; ML, I have gained practical experience through internships at IIT Bombay and Sparklab IT Solutions. I have hands-on knowledge of Python, JavaScript, SQL, full-stack development, data processing, and machine learning, along with experience developing an AI-powered Deepfake Detection System. These experiences have strengthened my programming, problem-solving, and software development skills.</p>
+        <a class="resume-link" href="https://drive.google.com/file/d/1FOeX6ESCbn-l5orjS-AP8uFIUsF6anXN/view?usp=sharing" target="_blank" rel="noopener noreferrer">Download Resume</a>
+      </header>
+      <section class="skills" aria-labelledby="skillsHeading">
+        <h2 id="skillsHeading">Technical skills</h2>
+        <div class="skill-list">
+          <div class="skill"><strong>Python</strong><span>AI, machine learning &amp; backend development</span></div>
+          <div class="skill"><strong>JavaScript</strong><span>Interactive web applications</span></div>
+          <div class="skill"><strong>FastAPI</strong><span>Modern API development</span></div>
+        </div>
+        <div class="other-skills">
+          <h2>Also works with</h2>
+          <div class="badges"><span class="badge">React.js</span><span class="badge">Node.js</span><span class="badge">Express.js</span><span class="badge">SQL</span><span class="badge">LangChain</span></div>
+        </div>
+        <div class="details">
+          <section aria-labelledby="experienceHeading">
+            <h2 id="experienceHeading">Experience</h2>
+            <div class="entries">
+              <div class="entry"><strong>AI Intern</strong><span>Sparklab IT Solutions · Feb 2026 to June 2026</span></div>
+              <div class="entry"><strong>Research Work</strong><span>IIT Bombay · June 2025 to Nov 2025</span></div>
+            </div>
+          </section>
+          <section aria-labelledby="projectsHeading">
+            <h2 id="projectsHeading">Projects</h2>
+            <div class="entries">
+              <div class="entry"><strong>AI-based Deepfake Video Detection</strong><span>A system for detecting manipulated video content.</span></div>
+              <div class="entry"><strong>AI ITR Assistant</strong><span>An AI assistant for income tax return workflows.</span></div>
+            </div>
+          </section>
+        </div>
+      </section>
+    </article>
+  </main>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const button = document.getElementById('themeToggle');
+      const icon = document.getElementById('themeIcon');
+      const label = document.getElementById('themeLabel');
+      const themeColor = document.querySelector('meta[name="theme-color"]');
+
+      let savedTheme = null;
+      try { savedTheme = localStorage.getItem('profile-card-theme'); } catch (_) {}
+      const systemPrefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+      function setTheme(theme) {
+        const dark = theme === 'dark';
+        root.dataset.theme = dark ? 'dark' : 'light';
+        icon.textContent = dark ? '☀' : '☾';
+        label.textContent = dark ? 'Light mode' : 'Dark mode';
+        button.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+        button.setAttribute('aria-pressed', String(dark));
+        themeColor.content = dark ? '#111722' : '#f4f6fb';
+      }
+
+      setTheme(savedTheme || (systemPrefersDark ? 'dark' : 'light'));
+      button.addEventListener('click', () => {
+        const nextTheme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        setTheme(nextTheme);
+        try { localStorage.setItem('profile-card-theme', nextTheme); } catch (_) {}
+      });
+    })();
+  </script>
+</body>
+</html>
